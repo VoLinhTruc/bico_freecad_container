@@ -1,13 +1,3 @@
-FROM ghcr.io/volinhtruc/bico_ubuntu:22.04_0.0.0
-
-USER root
-
-RUN apt-get update && apt install -y freecad
-
-USER $USERNAME
-
-# Copy and set up entrypoint script (relative to .devcontainer/)
-COPY ./entrypoint.sh /entrypoint.sh
-RUN sudo chmod +x /entrypoint.sh
+FROM ghcr.io/volinhtruc/bico_freecad_container:1.0.0
 
 CMD ["/entrypoint.sh", "bash"]
